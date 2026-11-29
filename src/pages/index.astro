@@ -24,6 +24,17 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/+$/, '');
         const postSlug = post.data.slug || post.id;
         return (
           <article class="post-card">
+            {
+              post.data.coverImage && (
+                <a href={`${baseUrl}/posts/${postSlug}/`}>
+                  <img
+                    src={post.data.coverImage}
+                    alt={post.data.title}
+                    style="width: 100%; max-height: 240px; object-fit: cover; border-radius: 10px; margin-bottom: 14px;"
+                  />
+                </a>
+              )
+            }
             <h2>
               <a href={`${baseUrl}/posts/${postSlug}/`}>{post.data.title}</a>
             </h2>
