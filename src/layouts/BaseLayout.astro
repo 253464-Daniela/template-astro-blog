@@ -28,6 +28,8 @@ const metricsUrl = (
 ).replace(/\/+$/, '');
 const siteSlug =
   import.meta.env.PUBLIC_SITE_SLUG || process.env.PUBLIC_SITE_SLUG || '';
+const beaconKey =
+  import.meta.env.PUBLIC_BEACON_KEY || process.env.PUBLIC_BEACON_KEY || '';
 const ga4Id =
   import.meta.env.PUBLIC_GA4_ID || process.env.PUBLIC_GA4_ID || '';
 const baseUrl = import.meta.env.BASE_URL.replace(/\/+$/, '');
@@ -52,6 +54,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/+$/, '');
           defer
           src={`${metricsUrl}/v1/beacon.js`}
           data-site={siteSlug}
+          data-key={beaconKey || undefined}
         />
       )
     }
