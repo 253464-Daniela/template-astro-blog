@@ -146,12 +146,72 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/+$/, '');
         font-size: 0.78rem;
         margin-right: 6px;
       }
-      pre {
+      .code-block {
+        margin: 18px 0;
+        border-radius: 10px;
+        overflow: hidden;
         background: #0f172a;
+        border: 1px solid #334155;
+      }
+      .code-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 14px;
+        background: #1e293b;
+        border-bottom: 1px solid #334155;
+        gap: 10px;
+      }
+      .code-header-left,
+      .code-header-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .code-dots {
+        display: inline-flex;
+        gap: 5px;
+      }
+      .code-dots i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #475569;
+        display: inline-block;
+      }
+      .code-lang-badge {
+        font-family: var(--font-code);
+        font-size: 0.72rem;
+        padding: 2px 7px;
+        border-radius: 5px;
+        background: #0f172a;
+        color: #94a3b8;
+        border: 1px solid #334155;
+      }
+      .code-copy-btn {
+        font-size: 0.75rem;
+        padding: 3px 9px;
+        border-radius: 5px;
+        border: 1px solid #475569;
+        background: transparent;
+        color: #e2e8f0;
+        cursor: pointer;
+      }
+      .code-copy-btn:hover {
+        background: #334155;
+      }
+      pre {
+        margin: 0;
+        background: #0f172a !important;
         color: #f8fafc;
-        padding: 16px;
+        padding: 14px 16px;
         border-radius: 8px;
         overflow-x: auto;
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+      .code-block pre {
+        border-radius: 0;
       }
       blockquote {
         border-left: 4px solid var(--accent);
@@ -169,5 +229,38 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/+$/, '');
       </nav>
       <slot />
     </div>
+    <script is:inline>
+      document.querySelectorAll('pre').forEach(function (pre) {
+        if (pre.closest('.code-block')) return;
+        var lang = (pre.getAttribute('data-language') || '').toUpperCase();
+        if (!lang && pre.firstElementChild) {
+          var cls = pre.firstElementChild.className || '';
+          var m = cls.match(/language-([a-z0-9_-]+)/i);
+          if (m) lang = m[1].toUpperCase();
+        }
+        var wrap = document.createElement('div');
+        wrap.className = 'code-block';
+        var header = document.createElement('div');
+        header.className = 'code-header';
+        header.innerHTML =
+          '<div class="code-header-left"><span class="code-dots"><i></i><i></i><i></i></span></div>' +
+          '<div class="code-header-right">' +
+          (lang ? '<span class="code-lang-badge">' + lang + '</span>' : '') +
+          '<button type="button" class="code-copy-btn">Copiar</button></div>';
+        var btn = header.querySelector('.code-copy-btn');
+        btn.addEventListener('click', function () {
+          var codeText = pre.textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(codeText).then(function () {
+              btn.textContent = 'Copiado';
+              setTimeout(function () { btn.textContent = 'Copiar'; }, 1500);
+            });
+          }
+        });
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(header);
+        wrap.appendChild(pre);
+      });
+    </script>
   </body>
 </html>
