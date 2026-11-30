@@ -11,7 +11,8 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const words = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
 const readTime = Math.max(1, Math.round(words / 200));
 ---
@@ -49,6 +50,20 @@ const readTime = Math.max(1, Math.round(words / 200));
       </div>
     </header>
     <main>
+      {
+        post.data.showToc && tocHeadings.length > 0 && (
+          <nav class="toc-box" aria-label="Tabla de contenido">
+            <div class="toc-title">Contenido</div>
+            <ul class="toc-list">
+              {tocHeadings.map((h) => (
+                <li class={h.depth === 3 ? 'toc-sub' : ''}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
       <Content />
     </main>
   </article>

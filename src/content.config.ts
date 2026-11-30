@@ -14,6 +14,7 @@ const posts = defineCollection({
     seoDesc: z.string().optional(),
     excerpt: z.string().optional(),
     status: z.string().default('published'),
+    showToc: z.boolean().default(false),
     coverImage: z.string().optional(),
   }),
 });
