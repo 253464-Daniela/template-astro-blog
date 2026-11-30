@@ -218,9 +218,14 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/+$/, '');
       }
       blockquote {
         border-left: 4px solid var(--accent);
-        margin: 20px 0;
+        margin: 14px 0;
         padding: 10px 16px;
         background: #f1f5f9;
+        border-radius: 0 8px 8px 0;
+      }
+      blockquote p,
+      .callout p {
+        margin: 0;
       }
       .toc-box {
         margin: 0 0 26px;
