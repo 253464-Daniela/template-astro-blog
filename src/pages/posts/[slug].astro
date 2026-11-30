@@ -12,6 +12,8 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const words = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
+const readTime = Math.max(1, Math.round(words / 200));
 ---
 
 <BaseLayout
@@ -32,9 +34,13 @@ const { Content } = await render(post);
           />
         )
       }
-      <h1>{post.data.title}</h1>
       <div class="post-meta">
-        {post.data.date} · {post.data.author} · {post.data.category}
+        {post.data.category} · {post.data.date} · {readTime} min de lectura
+      </div>
+      <h1>{post.data.title}</h1>
+      {post.data.excerpt && <p style="color: var(--muted); margin-top: 6px;">{post.data.excerpt}</p>}
+      <div class="post-meta" style="margin-bottom: 12px;">
+        Por <strong>{post.data.author}</strong>
       </div>
       <div style="margin-bottom: 20px;">
         {post.data.tags.map((tag) => (
